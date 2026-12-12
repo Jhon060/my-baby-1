@@ -1,0 +1,245 @@
+html,
+body {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-family: "Roboto", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  gap: 1rem;
+}
+
+.slider {
+  --slider-foreground: currentColor;
+  --slider-opacity: 0.5;
+  --slider-weight: 0.45rem;
+
+  display: flex;
+  height: var(--slider-weight);
+  width: 100%;
+  align-items: center;
+  cursor: pointer;
+
+  @keyframes scrollBackground {
+    from {
+      mask-position: 0 0;
+    }
+    to {
+      mask-position: calc(var(--slider-weight) * -4) 0;
+    }
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &__thumb {
+    height: calc(var(--slider-weight) * 2.5);
+    width: calc(var(--slider-weight) * 0.75);
+    background: var(--slider-foreground);
+    border-radius: 1rem;
+    flex-shrink: 0;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
+  &__before,
+  &__after {
+    display: block;
+    width: 100%;
+  }
+
+  &__after {
+    background: var(--slider-foreground);
+    height: calc(100% * 0.4);
+    opacity: var(--slider-opacity);
+    flex-basis: calc(100% * (1 - var(--value)));
+    border-radius: 0 2rem 2rem 0;
+  }
+
+  &__before {
+    flex-basis: calc(100% * var(--value));
+    animation: scrollBackground 2s linear infinite;
+    height: 100%;
+    border-radius: 2rem 0 0 2rem;
+    mask: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjI1IiB2aWV3Qm94PSIwIDAgMTAwIDI1IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMV81OCkiPgo8cGF0aCBkPSJNLTEwMCAyOEwtNzUgMTNDLTU5LjYxMiAzLjc2NzE5IC00MC4zODggMy43NjcyIC0yNSAxM1YxM0MtOS42MTIgMjIuMjMyOCA5LjYxMiAyMi4yMzI4IDI1IDEzVjEzQzQwLjM4OCAzLjc2NzIgNTkuNjEyIDMuNzY3MiA3NSAxM1YxM0M5MC4zODggMjIuMjMyOCAxMDkuNjEyIDIyLjIzMjggMTI1IDEzVjEzQzE0MC4zODggMy43NjcyIDE1OS42MTIgMy43NjcyIDE3NSAxM0wyMDAgMjgiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzFfNTgiPgo8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjI1IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=");
+    -webkit-mask: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjI1IiB2aWV3Qm94PSIwIDAgMTAwIDI1IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfMV81OCkiPgo8cGF0aCBkPSJNLTEwMCAyOEwtNzUgMTNDLTU5LjYxMiAzLjc2NzE5IC00MC4zODggMy43NjcyIC0yNSAxM1YxM0MtOS42MTIgMjIuMjMyOCA5LjYxMiAyMi4yMzI4IDI1IDEzVjEzQzQwLjM4OCAzLjc2NzIgNTkuNjEyIDMuNzY3MiA3NSAxM1YxM0M5MC4zODggMjIuMjMyOCAxMDkuNjEyIDIyLjIzMjggMTI1IDEzVjEzQzE0MC4zODggMy43NjcyIDE1OS42MTIgMy43NjcyIDE3NSAxM0wyMDAgMjgiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzFfNTgiPgo8cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjI1IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=");
+
+    background-color: var(--slider-foreground);
+    mask-size: calc(var(--slider-weight) * 4) 100%;
+    mask-repeat: repeat-x;
+    -webkit-mask-repeat: repeat-x;
+    -webkit-mask-size: calc(var(--slider-weight) * 4) 100%;
+  }
+}
+
+.media-card {
+  --media-card-primary: #c9f2d7;
+  --media-card-secondary: #65ab7c;
+  --media-card-contrast: #ffffff;
+  --media-card-image: url("https://upload.wikimedia.org/wikipedia/en/f/f4/Taylor_Swift_%E2%80%93_The_Life_of_a_Showgirl_%28album_cover%29.png");
+
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  background: red;
+  width: 20rem;
+  aspect-ratio: 2/1;
+  background: var(--media-card-image);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 0;
+  box-shadow: 0rem 0.2rem 0.5rem rgb(0 0 0 / 0.2);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--media-card-secondary);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0.2;
+  }
+
+  &__loading {
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(0.25rem);
+    border-radius: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    color: var(--media-card-contrast);
+    transition: 0.2s ease;
+
+    &.hidden {
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    @keyframes rotate {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    span {
+      animation: rotate 0.5s linear infinite;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &__logo {
+      color: var(--media-card-primary);
+    }
+
+    &__tag {
+      border-radius: 5rem;
+      display: flex;
+      align-items: center;
+      background: var(--media-card-primary);
+      color: var(--media-card-secondary);
+      padding: 0.25rem 0.5rem;
+      gap: 0.25rem;
+
+      .material-symbols-outlined {
+        font-size: 0.75rem;
+      }
+
+      p {
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.02rem;
+        margin: 0;
+      }
+    }
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &__info {
+      display: flex;
+      flex-direction: column;
+      color: var(--media-card-contrast);
+
+      h4 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      p {
+        margin: 0;
+        font-weight: 400;
+        font-size: 0.9rem;
+      }
+    }
+
+    &__btn {
+      background: transparent;
+      border: 0;
+      background: var(--media-card-primary);
+      color: var(--media-card-secondary);
+      padding: 0.2rem 0.75rem;
+      border-radius: 0.75rem;
+      cursor: pointer;
+
+      .material-symbols-outlined {
+        font-size: 2rem;
+      }
+    }
+  }
+
+  &__controls {
+    display: flex;
+    gap: 1rem;
+    color: var(--media-card-contrast);
+    align-items: center;
+
+    &__btn {
+      background: transparent;
+      border: 0;
+      color: var(--media-card-contrast);
+      padding: 0;
+      cursor: pointer;
+    }
+  }
+}
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  p {
+    margin: 0;
+    text-align: center;
+    padding: 0.25rem;
+    font-size: 0.8rem;
+  }
+
+  input {
+    padding: 0.5rem 0.75rem;
+    border-radius: 5rem;
+    border: 0.1rem solid rgba(0 0 0 / 0.5);
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="assets/giphy.gif" href="assets/icon.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="dropdown">
+        <button>MENU</button>
+
+        <div class="content">
+          <a href="home.html">Home</a>
+          <a href="Contact.html">Contact</a>
+          <a href="About us.html">Music</a>
+        </div>
+      </div>
+      <div class="container">
+        <h1>MY.LOVE</h1>
+        <img class="borderdesign" src="assets/1.gif" alt="" />
+      </div>
+
+      <div class="player">
+        <div class="cover">
+          <img src="./img/song2.jpg" alt="" />
+        </div>
+        <div class="info">
+          <div class="title">Kahit Maputi Na Ang Buhok Ko</div>
+          <div class="singer">Rey Valera</div>
+        </div>
+        <div class="volume-box">
+          <span class="volume-down"
+            ><i class="fa-solid fa-volume-low"></i
+          ></span>
+          <input
+            type="range"
+            class="volume-range"
+            step="1"
+            value="80"
+            min="0"
+            max="100"
+            oninput="music.volume = this.value / 100"
+          />
+          <span class="volume-up"><i class="fa-solid fa-volume-high"></i></span>
+        </div>
+        <div class="btn-box">
+          <i class="fa-solid fa-repeat repeat" onclick="handleRepeat()"></i>
+          <i class="fa-solid fa-heart favorite" onclick="handleFavorite()"></i>
+          <i
+            class="fa-solid fa-volume-high volume"
+            onclick="handleVolume()"
+          ></i>
+        </div>
+        <div class="music-box">
+          <input
+            type="range"
+            step="1"
+            class="seekbar"
+            value="0"
+            min="0"
+            max="100"
+            oninput="handleSeekBar()"
+          />
+
+          <audio class="music-element">
+            <source
+              src="./img/Basil_Valdez_Rey_Valera_-_Kahit_Maputi_Na_Ang_Buhok_ko_(mp3.pm).aac"
+              type="audio/mp3"
+            />
+          </audio>
+          <span class="current-time">0:0</span><span class="duration">0:0</span>
+          <span class="play" onclick="handlePlay()">
+            <i class="fa-solid fa-circle-play"></i>
+          </span>
+        </div>
+      </div>
+
+      <div class="didecate">
+        <h class="di">i didecate this song for you baby</h>
+        <p class="di_p">because kahit maputi na ang buhok ko 
+          i always lovig you paulit ulit kita pipiliin even 
+          sa pag tanda natin and you be my favorite person i may not show that all the time but i mean it ayaw ko mawala ka sakin you are important for me pasensya sa mga times na yun i might hurt you i know di na mabablik ng mga sorry yun but i hope you heals 
+        sa pain na dinala ko sayo i hope pakinggan mo yung song na to and remember na mahal moko and mahal na mahal kita subra higit pa sa lahat baby  </p>
+      </div>
+    </header>
+
+    <script>
+      // player
+      var music = document.querySelector(".music-element");
+      var playBtn = document.querySelector(".play");
+      var seekbar = document.querySelector(".seekbar");
+      var currentTime = document.querySelector(".current-time");
+      var duration = document.querySelector(".duration");
+
+      function handlePlay() {
+        if (music.paused) {
+          music.play();
+          playBtn.className = "pause";
+          playBtn.innerHTML = '<i class="fa-solid fa-circle-stop"></i>';
+        } else {
+          music.pause();
+          playBtn.className = "play";
+          playBtn.innerHTML = '<i class="fa-solid fa-circle-play"></i>';
+        }
+        music.addEventListener("ended", function () {
+          playBtn.className = "play";
+          playBtn.innerHTML = '<i class="fa-solid fa-circle-play"></i>';
+          music.currentTime = 0;
+        });
+      }
+
+      music.onloadeddata = function () {
+        seekbar.max = music.duration;
+        var ds = parseInt(music.duration % 60);
+        var dm = parseInt((music.duration / 60) % 60);
+        duration.innerHTML = dm + ":" + ds;
+      };
+      music.ontimeupdate = function () {
+        seekbar.value = music.currentTime;
+      };
+      handleSeekBar = function () {
+        music.currentTime = seekbar.value;
+      };
+      music.addEventListener(
+        "timeupdate",
+        function () {
+          var cs = parseInt(music.currentTime % 60);
+          var cm = parseInt((music.currentTime / 60) % 60);
+          currentTime.innerHTML = cm + ":" + cs;
+        },
+        false,
+      );
+
+      // like
+      var favIcon = document.querySelector(".favorite");
+      function handleFavorite() {
+        favIcon.classList.toggle("active");
+      }
+
+      // repeat
+      var repIcon = document.querySelector(".repeat");
+      function handleRepeat() {
+        if (music.loop == true) {
+          music.loop = false;
+          repIcon.classList.toggle("active");
+        } else {
+          music.loop = true;
+          repIcon.classList.toggle("active");
+        }
+      }
+
+      // volume
+      var volIcon = document.querySelector(".volume");
+      var volBox = document.querySelector(".volume-box");
+      var volumeRange = document.querySelector(".volume-range");
+      var volumeDown = document.querySelector(".volume-down");
+      var volumeUp = document.querySelector(".volume-up");
+
+      function handleVolume() {
+        volIcon.classList.toggle("active");
+        volBox.classList.toggle("active");
+      }
+
+      volumeDown.addEventListener("click", handleVolumeDown);
+      volumeUp.addEventListener("click", handleVolumeUp);
+
+      function handleVolumeDown() {
+        volumeRange.value = Number(volumeRange.value) - 20;
+        music.volume = volumeRange.value / 100;
+      }
+      function handleVolumeUp() {
+        volumeRange.value = Number(volumeRange.value) + 20;
+        music.volume = volumeRange.value / 100;
+      }
+    </script>
+  </body>
+</html>

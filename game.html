@@ -1,0 +1,60 @@
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game.scss">
+<link rel="stylesheet" href="script.js">
+
+<article class="media-card" id="track-card">
+  <div class="media-card__loading hidden" id="track-loader">
+    <span class="material-symbols-outlined">progress_activity</span>
+  </div>
+
+  <div class="media-card__header">
+    <div class="media-card__header__logo">
+      <span class="material-symbols-outlined">android</span>
+    </div>
+    <div class="media-card__header__tag">
+      <span class="material-symbols-outlined">laptop</span>
+      <p>MY-DEVICE</p>
+    </div>
+  </div>
+
+  <div class="media-card__content">
+    <div class="media-card__content__info">
+      <h4 id="track-name">The Fate of Ophelia</h4>
+      <p id="track-artist">Taylor Swift</p>
+    </div>
+
+    <button class="media-card__content__btn">
+      <span class="material-symbols-outlined">play_arrow</span>
+    </button>
+  </div>
+
+  <div class="media-card__controls">
+    <button class="media-card__controls__btn">
+      <span class="material-symbols-outlined">skip_previous</span>
+    </button>
+
+    <div id="slider" class="slider" data-value="25">
+      <span class="slider__before"></span>
+      <span id="thumb" class="slider__thumb"></span>
+      <span class="slider__after"></span>
+    </div>
+
+    <button class="media-card__controls__btn">
+      <span class="material-symbols-outlined">skip_next</span>
+    </button>
+
+    <button class="media-card__controls__btn">
+      <span class="material-symbols-outlined">shuffle</span>
+    </button>
+
+    <button class="media-card__controls__btn">
+      <span class="material-symbols-outlined">add_circle_outline</span>
+    </button>
+  </div>
+</article>
+
+<div class="search">
+  <p>Search for a track</p>
+  <input type="text" placeholder="Fate of...">
+</div>
